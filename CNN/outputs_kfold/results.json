@@ -1,0 +1,221 @@
+{
+  "config": {
+    "data_dir": "data/steel_defects",
+    "output_dir": "outputs_kfold",
+    "img_size": 64,
+    "grayscale": true,
+    "split_mode": "kfold",
+    "train_ratio": 0.7,
+    "k_folds": 3,
+    "seed": 42,
+    "conv_channels": [
+      16,
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "use_batchnorm": true,
+    "pool_size": 2,
+    "fc_units": 128,
+    "dropout": 0.3,
+    "activation": "relu",
+    "epochs": 10,
+    "batch_size": 32,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "augment": true,
+    "device": "auto"
+  },
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "total_parameters": 548710,
+  "iterations_per_epoch": 38,
+  "total_iterations": 380,
+  "runs": [
+    {
+      "fold": 1,
+      "n_train": 1200,
+      "n_test": 600,
+      "final_train_error": 0.12,
+      "final_test_error": 0.13666666666666671,
+      "test_accuracy": 0.8633333333333333,
+      "confusion_matrix": [
+        [
+          80,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          2,
+          88,
+          1,
+          0,
+          9,
+          0
+        ],
+        [
+          4,
+          0,
+          95,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          98,
+          0,
+          1
+        ],
+        [
+          1,
+          8,
+          0,
+          0,
+          91,
+          0
+        ],
+        [
+          32,
+          1,
+          1,
+          0,
+          0,
+          66
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "n_train": 1200,
+      "n_test": 600,
+      "final_train_error": 0.06666666666666665,
+      "final_test_error": 0.08666666666666667,
+      "test_accuracy": 0.9133333333333333,
+      "confusion_matrix": [
+        [
+          97,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          94,
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          99,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          93,
+          1,
+          2
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          90,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          0,
+          0,
+          75
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "n_train": 1200,
+      "n_test": 600,
+      "final_train_error": 0.12916666666666665,
+      "final_test_error": 0.16500000000000004,
+      "test_accuracy": 0.835,
+      "confusion_matrix": [
+        [
+          63,
+          8,
+          15,
+          0,
+          5,
+          9
+        ],
+        [
+          0,
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          99,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          86,
+          9,
+          1
+        ],
+        [
+          0,
+          14,
+          0,
+          0,
+          86,
+          0
+        ],
+        [
+          9,
+          11,
+          12,
+          0,
+          1,
+          67
+        ]
+      ]
+    }
+  ],
+  "mean_test_accuracy": 0.8705555555555554,
+  "std_test_accuracy": 0.03238464809286595,
+  "training_time_s": 116.0
+}

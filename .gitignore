@@ -18,9 +18,7 @@ RAG_Agent/chroma_db/
 Thumbs.db
 desktop.ini
 
-# Training outputs (recreated by train.py)
-CNN/outputs/
-CNN/outputs_kfold/
+# Live demo runs
 CNN/outputs_demo/
 
 # Plant database (recreated by main.py ingest)

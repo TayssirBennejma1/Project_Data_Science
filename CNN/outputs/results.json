@@ -1,0 +1,105 @@
+{
+  "config": {
+    "data_dir": "data/steel_defects",
+    "output_dir": "outputs",
+    "img_size": 64,
+    "grayscale": true,
+    "split_mode": "holdout",
+    "train_ratio": 0.7,
+    "k_folds": 3,
+    "seed": 42,
+    "conv_channels": [
+      16,
+      32,
+      64
+    ],
+    "kernel_size": 3,
+    "use_batchnorm": true,
+    "pool_size": 2,
+    "fc_units": 128,
+    "dropout": 0.3,
+    "activation": "relu",
+    "epochs": 15,
+    "batch_size": 32,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "augment": true,
+    "device": "auto"
+  },
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "total_parameters": 548710,
+  "iterations_per_epoch": 40,
+  "total_iterations": 600,
+  "runs": [
+    {
+      "fold": 1,
+      "n_train": 1260,
+      "n_test": 540,
+      "final_train_error": 0.032539682539682535,
+      "final_test_error": 0.06851851851851853,
+      "test_accuracy": 0.9314814814814815,
+      "confusion_matrix": [
+        [
+          86,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          88,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          88,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          90,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          80,
+          0
+        ],
+        [
+          17,
+          2,
+          0,
+          0,
+          0,
+          71
+        ]
+      ]
+    }
+  ],
+  "mean_test_accuracy": 0.9314814814814815,
+  "std_test_accuracy": 0.0,
+  "training_time_s": 65.0
+}
