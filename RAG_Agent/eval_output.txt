@@ -1,0 +1,164 @@
+Evaluation set: 24 questions | embeddings: bge-m3 | chunking: markdown
+
+Mode      Questions      n    Hit@1    Hit@4     MRR
+----------------------------------------------------
+semantic  all           24     0.92     0.96   0.938
+semantic  keyword       13     0.92     1.00   0.962
+semantic  semantic      11     0.91     0.91   0.909
+----------------------------------------------------
+bm25      all           24     0.92     1.00   0.958
+bm25      keyword       13     1.00     1.00   1.000
+bm25      semantic      11     0.82     1.00   0.909
+----------------------------------------------------
+hybrid    all           24     0.96     1.00   0.972
+hybrid    keyword       13     1.00     1.00   1.000
+hybrid    semantic      11     0.91     1.00   0.939
+----------------------------------------------------
+
+Q: What is the default block size in HDFS?
+  [semantic] relevance=1.00 retrieved=['KB01', 'KB01', 'KB01', 'KB01']
+      The default block size in HDFS is 128 MB. [KB01]
+  [hybrid  ] relevance=1.00 retrieved=['KB01', 'KB01', 'KB01', 'KB01']
+      The default block size in HDFS is 128 MB. [KB01]
+
+Q: How many bytes of NameNode heap does each file or block roughly cost?
+  [semantic] relevance=1.00 retrieved=['KB01', 'KB01', 'KB01', 'KB01']
+      Each file or block roughly costs 150 bytes of NameNode heap. This information is provided in [KB01] Hadoop Distributed File System (HDFS) > Architecture: NameNode and DataNodes.
+  [hybrid  ] relevance=1.00 retrieved=['KB01', 'KB01', 'KB01', 'KB06']
+      Each file or block roughly costs 150 bytes of NameNode heap. This information is provided in [KB01] Hadoop Distributed File System (HDFS) > Architecture: NameNode and DataNodes.
+
+Q: What is a combiner in MapReduce and when is it valid?
+  [semantic] relevance=1.00 retrieved=['KB02', 'KB02', 'KB02', 'KB02']
+      A combiner in MapReduce is an optional "mini-reducer" that is executed on the mapper side to pre-aggregate data and reduce shuffle volume. It is only valid for associative and commutative operations such as sum or max.
+  [hybrid  ] relevance=1.00 retrieved=['KB02', 'KB02', 'KB02', 'KB02']
+      A combiner in MapReduce is an optional "mini-reducer" that is executed on the mapper side to pre-aggregate data and reduce shuffle volume. It is only valid for associative and commutative operations such as sum or max.
+
+Q: Which YARN component launches containers on each worker node?
+  [semantic] relevance=1.00 retrieved=['KB02', 'KB03', 'KB02', 'KB02']
+      The NodeManager component launches containers on each worker node in a YARN (Yet Another Resource Negotiator) resource manager. [KB02]
+  [hybrid  ] relevance=1.00 retrieved=['KB02', 'KB03', 'KB02', 'KB02']
+      The NodeManager component launches containers on each worker node in a YARN (Yet Another Resource Negotiator) resource manager. [KB02]
+
+Q: What is the default value of spark.sql.shuffle.partitions?
+  [semantic] relevance=1.00 retrieved=['KB03', 'KB03', 'KB04', 'KB01']
+      The default value of spark.sql.shuffle.partitions is 200. [KB03]
+  [hybrid  ] relevance=1.00 retrieved=['KB03', 'KB01', 'KB04', 'KB04']
+      The default value of spark.sql.shuffle.partitions is 200. [KB04]
+
+Q: What does min.insync.replicas guarantee when the producer uses acks=all?
+  [semantic] relevance=1.00 retrieved=['KB04', 'KB04', 'KB04', 'KB01']
+      When the producer uses `acks=all`, the set of replicas that are fully caught up is the ISR (in-sync replicas). The write with `acks=all` succeeds only if at least `min.insync.replicas` replicas have it, which tolerates the loss of one broker without data loss. With `replication.factor=3` and `min.in
+  [hybrid  ] relevance=1.00 retrieved=['KB04', 'KB04', 'KB05', 'KB07']
+      When the producer uses `acks=all`, the write succeeds only if at least 2 replicas have the record, guaranteeing tolerance of the loss of one broker without data loss. This is based on the information provided in [KB04].
+
+Q: What is KRaft in Kafka?
+  [semantic] relevance=1.00 retrieved=['KB04', 'KB07', 'KB04', 'KB04']
+      KRaft is a mode in Kafka that removes the dependency on ZooKeeper for storing cluster metadata. It was introduced for Kafka 4.0.
+  [hybrid  ] relevance=1.00 retrieved=['KB04', 'KB04', 'KB04', 'KB07']
+      KRaft is a mode in Kafka 4.0 that removes the dependency on ZooKeeper for storing cluster metadata.
+
+Q: In Cassandra, why does R + W > RF give strong consistency?
+  [semantic] relevance=1.00 retrieved=['KB05', 'KB05', 'KB07', 'KB03']
+      If R + W > RF (reads + writes greater than the replication factor), reads are strongly consistent, e.g. QUORUM/QUORUM with RF = 3. Writes go to a commit log and a memtable, then are flushed to immutable SSTables that are merged by compaction. This strong consistency is achieved when more replicas th
+  [hybrid  ] relevance=1.00 retrieved=['KB05', 'KB05', 'KB05', 'KB09']
+      If R + W > RF (reads + writes replicas greater than the replication factor), reads are strongly consistent, e.g. QUORUM/QUORUM with RF = 3. Writes go to a commit log and a memtable, then are flushed to immutable SSTables that are merged by compaction. This strong consistency is achieved when more re
+
+Q: What is Sparkplug B?
+  [semantic] relevance=1.00 retrieved=['KB03', 'KB08', 'KB03', 'KB03']
+      Sparkplug B is a specification that adds a standard payload and state management for Internet of Things (IIoT) on MQTT.
+  [hybrid  ] relevance=1.00 retrieved=['KB08', 'KB03', 'KB03', 'KB03']
+      Sparkplug B is a specification that adds a standard payload and state management for IIoT on MQTT.
+
+Q: What does the NASA C-MAPSS dataset benchmark?
+  [semantic] relevance=1.00 retrieved=['KB09', 'KB02', 'KB10', 'KB11']
+      The NASA C-MAPSS dataset benchmarks Remaining Useful Life (RUL) regression tasks, often using LSTM or 1D-CNN networks on sequences for prediction.
+  [hybrid  ] relevance=1.00 retrieved=['KB09', 'KB10', 'KB07', 'KB10']
+      The NASA C-MAPSS dataset benchmarks the Remaining Useful Life (RUL) regression approach in predictive maintenance with industrial Big Data.
+
+Q: Which ISO standards give vibration severity zones for rotating machines?
+  [semantic] relevance=1.00 retrieved=['KB09', 'KB10', 'KB08', 'KB07']
+      [KB09] ISO 10816 / ISO 20816 standards give vibration severity zones for rotating machines.
+  [hybrid  ] relevance=1.00 retrieved=['KB09', 'KB08', 'KB09', 'KB08']
+      ISO 10816 / ISO 20816 standards give vibration severity zones for rotating machines. [KB08]
+
+Q: What does the time_bucket function do in TimescaleDB?
+  [semantic] relevance=0.50 retrieved=['KB13', 'KB13', 'KB13', 'KB13']
+      The time_bucket function in TimescaleDB is used to group time-series data into buckets based on a specified time interval. In the given example query, it groups the sensor readings into 5-minute intervals.
+  [hybrid  ] relevance=0.50 retrieved=['KB13', 'KB13', 'KB13', 'KB13']
+      The time_bucket function in TimescaleDB is used to group time-series data into buckets based on a specified time interval. In the given example query, it groups the sensor readings into 5-minute intervals.
+
+Q: What is delta-of-delta encoding used for?
+  [semantic] relevance=0.00 retrieved=['KB13', 'KB13', 'KB08', 'KB02']
+      Delta-of-delta encoding is used for compressing floating-point values in time-series databases for industrial sensor data. [KB13]
+  [hybrid  ] relevance=0.00 retrieved=['KB13', 'KB13', 'KB07', 'KB06']
+      Delta-of-delta encoding is used for compressing floating-point values in industrial sensor data. [KB13]
+
+Q: How can I avoid writing my processing logic twice, once for historical data and once for live data?
+  [semantic] relevance=1.00 retrieved=['KB07', 'KB07', 'KB03', 'KB07']
+      To avoid writing your processing logic twice, once for historical data and once for live data, you can use the Kappa architecture. This architecture removes the batch layer and processes everything as a stream. All data is kept in a replayable log (like Kafka with long retention) and processed by a
+  [hybrid  ] relevance=1.00 retrieved=['KB07', 'KB07', 'KB07', 'KB07']
+      To avoid writing your processing logic twice, once for historical data and once for live data, you can choose the Kappa architecture. This architecture allows for the same logic to be used for both real-time and historical data processing. [KB07]
+
+Q: Our raw storage has become an unusable mess that nobody trusts. What is this called and how can it be avoided?
+  [semantic] relevance=1.00 retrieved=['KB06', 'KB06', 'KB01', 'KB03']
+      This situation is called a "data swamp". To avoid this, a data lake can be used instead of a raw storage. A data lake stores raw data of any format at low cost in object storage, using schema-on-read and ELT (Extract, Load, Transform). This allows for flexibility and the ability to support unstructu
+  [hybrid  ] relevance=1.00 retrieved=['KB06', 'KB01', 'KB13', 'KB08']
+      This situation is referred to as a "data swamp". To avoid this, a data lake should be used instead, as it stores raw data in a structured manner and uses schema-on-read and ELT (Extract, Load, Transform) for data processing. [Data lake, data warehouse and lakehouse > Data lake]
+
+Q: How do we keep years of machine measurements without paying for huge storage?
+  [semantic] relevance=1.00 retrieved=['KB13', 'KB13', 'KB04', 'KB06']
+      By using time-series databases, which keep raw high-frequency data for a short time and downsampled aggregates (like 1-minute averages) for years, thus reducing storage needs significantly. [KB13]
+  [hybrid  ] relevance=1.00 retrieved=['KB13', 'KB13', 'KB06', 'KB07']
+      To keep years of machine measurements without paying for huge storage, you can use downsampling and retention strategies. High-frequency data is kept only for a short time (e.g., raw 1 Hz data for 30 days), while downsampled aggregates (1-minute averages, min, max) are kept for years. This approach
+
+Q: Why should we prefer storing analytics tables by column rather than by row?
+  [semantic] relevance=1.00 retrieved=['KB06', 'KB05', 'KB06', 'KB05']
+      We should prefer storing analytics tables by column rather than by row because columnar file formats like Parquet and ORC store data by column, with compression and min/max statistics per row group. This allows analytical queries to read only the needed columns (projection pushdown) and skip row gro
+  [hybrid  ] relevance=1.00 retrieved=['KB06', 'KB06', 'KB03', 'KB05']
+      Parquet and ORC store data by column, which allows for analytical queries to read only the needed columns (projection pushdown) and skip row groups using the statistics (predicate pushdown). This leads to more efficient data handling and querying.
+
+Q: How can a cluster keep working when a whole rack of servers goes down?
+  [semantic] relevance=1.00 retrieved=['KB03', 'KB02', 'KB04', 'KB08']
+      In the context of Apache Spark, if a whole rack of servers goes down, the cluster manager (such as YARN, Kubernetes, or Spark standalone) can continue to work by redistributing resources among the remaining nodes. This ensures that the Spark application can continue to run without interruption. [KB0
+  [hybrid  ] relevance=1.00 retrieved=['KB03', 'KB02', 'KB01', 'KB05']
+      When a whole rack of servers goes down, a cluster can keep working by using the placement policy of Hadoop Distributed File System (HDFS). Each block is replicated on several DataNodes, with a default replication factor of 3. The first replica is placed on the writer's node, the second on a node in
+
+Q: What is the best way to plan repairs before a motor actually breaks?
+  [semantic] relevance=1.00 retrieved=['KB09', 'KB09', 'KB09', 'KB10']
+      The best way to plan repairs before a motor actually breaks is through predictive maintenance. This approach uses data and models to forecast when a failure will occur and plans the intervention just in time, leading to a 25-30% reduction in maintenance costs and 70-75% fewer breakdowns compared to
+  [hybrid  ] relevance=1.00 retrieved=['KB09', 'KB09', 'KB09', 'KB03']
+      The best way to plan repairs before a motor actually breaks is through predictive maintenance. This approach uses data and models to forecast when a failure will occur and plans the intervention just in time, leading to a 25-30% reduction in maintenance costs and 70-75% fewer breakdowns compared to
+
+Q: How do we measure how effectively a production line is used compared to its full potential?
+  [semantic] relevance=1.00 retrieved=['KB12', 'KB12', 'KB12', 'KB12']
+      OEE (Overall Equipment Effectiveness) measures how effectively a production line is used compared to its full potential. It was introduced by Seiichi Nakajima within Total Productive Maintenance (TPM). OEE is calculated using the formula: OEE = Availability x Performance x Quality.
+  [hybrid  ] relevance=1.00 retrieved=['KB12', 'KB10', 'KB12', 'KB12']
+      OEE (Overall Equipment Effectiveness) measures how effectively a production line is used compared to its full potential. It was introduced by Seiichi Nakajima within Total Productive Maintenance. OEE is calculated using the formula: OEE = Availability x Performance x Quality. [KB12]
+
+Q: Which kinds of flaws appear on hot-rolled metal sheets and how can a neural network recognise them?
+  [semantic] relevance=1.00 retrieved=['KB10', 'KB10', 'KB10', 'KB10']
+      Neural networks can recognise six types of flaws on hot-rolled metal sheets: crazing (fine, short cracks), inclusion (dark spots or elongated streaks), patches (large darker areas), pitted surface (small pits or holes), rolled-in scale (flaky irregular marks), and scratches (long thin lines). A neur
+  [hybrid  ] relevance=1.00 retrieved=['KB10', 'KB10', 'KB10', 'KB02']
+      Neural networks can recognise six types of flaws on hot-rolled metal sheets: crazing (fine, short cracks), inclusion (dark spots or elongated streaks), patches (large darker areas), pitted surface (small pits or holes), rolled-in scale (flaky irregular marks), and scratches (long thin lines). A neur
+
+Q: Why process vibration signals near the machine instead of sending everything to the cloud?
+  [semantic] relevance=1.00 retrieved=['KB08', 'KB01', 'KB09', 'KB08']
+      Edge computing processes data near the machine, where raw high-frequency signals are filtered, aggregated, and feature extracted such as RMS vibration every second instead of the raw 10 kHz signal. This reduces latency and cost, as only results and summaries are sent to the cloud or data lake.
+  [hybrid  ] relevance=1.00 retrieved=['KB08', 'KB09', 'KB08', 'KB02']
+      Edge computing processes data close to the machines, such as industrial PCs or gateways, where raw high-frequency signals are filtered, aggregated, and feature extracted like RMS vibration every second. This reduces latency and allows for low-latency inference, such as running a CNN for visual inspe
+
+Q: What rights do workers have over personal data collected in the plant?
+  [semantic] relevance=1.00 retrieved=['KB11', 'KB06', 'KB04', 'KB13']
+      Workers have the right to erasure (right to be forgotten) and the right to access personal data collected in the plant. These rights are derived from the General Data Protection Regulation (GDPR).
+  [hybrid  ] relevance=1.00 retrieved=['KB11', 'KB13', 'KB13', 'KB06']
+      Workers have the right to erasure, also known as the right to be forgotten, and the right of access over personal data collected in the plant. These rights are derived from the General Data Protection Regulation (GDPR).
+
+Q: When a network split happens, must a distributed database choose between correctness and answering requests?
+  [semantic] relevance=1.00 retrieved=['KB05', 'KB03', 'KB05', 'KB03']
+      Yes, when a network split happens, a distributed database must choose between correctness (ensuring every read sees the latest write) and answering requests (ensuring every request gets a response). This choice is based on the CAP theorem, which states that a distributed data store cannot guarantee
+  [hybrid  ] relevance=1.00 retrieved=['KB05', 'KB07', 'KB04', 'KB03']
+      Yes, according to the CAP theorem stated in [KB05], a distributed data store cannot guarantee all three properties: consistency, availability, and partition tolerance simultaneously. When a network partition occurs, the system must choose between CP (consistency and partition tolerance) and AP (avai
+
+Mean answer relevance (expected keywords present):
+  semantic  0.94
+  hybrid    0.94

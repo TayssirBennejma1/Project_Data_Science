@@ -1,0 +1,27 @@
+[
+  {"q": "What is the default block size in HDFS?", "gold": ["KB01"], "type": "keyword", "keywords": ["128"]},
+  {"q": "How many bytes of NameNode heap does each file or block roughly cost?", "gold": ["KB01"], "type": "keyword", "keywords": ["150"]},
+  {"q": "What is a combiner in MapReduce and when is it valid?", "gold": ["KB02"], "type": "keyword", "keywords": ["associative", "commutative"]},
+  {"q": "Which YARN component launches containers on each worker node?", "gold": ["KB02"], "type": "keyword", "keywords": ["NodeManager"]},
+  {"q": "What is the default value of spark.sql.shuffle.partitions?", "gold": ["KB03"], "type": "keyword", "keywords": ["200"]},
+  {"q": "What does min.insync.replicas guarantee when the producer uses acks=all?", "gold": ["KB04"], "type": "keyword", "keywords": ["replica"]},
+  {"q": "What is KRaft in Kafka?", "gold": ["KB04"], "type": "keyword", "keywords": ["ZooKeeper"]},
+  {"q": "In Cassandra, why does R + W > RF give strong consistency?", "gold": ["KB05"], "type": "keyword", "keywords": ["QUORUM"]},
+  {"q": "What is Sparkplug B?", "gold": ["KB08"], "type": "keyword", "keywords": ["MQTT"]},
+  {"q": "What does the NASA C-MAPSS dataset benchmark?", "gold": ["KB09"], "type": "keyword", "keywords": ["RUL", "Remaining"]},
+  {"q": "Which ISO standards give vibration severity zones for rotating machines?", "gold": ["KB09"], "type": "keyword", "keywords": ["10816"]},
+  {"q": "What does the time_bucket function do in TimescaleDB?", "gold": ["KB13"], "type": "keyword", "keywords": ["5 minutes", "bucket"]},
+  {"q": "What is delta-of-delta encoding used for?", "gold": ["KB13"], "type": "keyword", "keywords": ["timestamp"]},
+
+  {"q": "How can I avoid writing my processing logic twice, once for historical data and once for live data?", "gold": ["KB07"], "type": "semantic", "keywords": ["Kappa"]},
+  {"q": "Our raw storage has become an unusable mess that nobody trusts. What is this called and how can it be avoided?", "gold": ["KB06", "KB11"], "type": "semantic", "keywords": ["swamp"]},
+  {"q": "How do we keep years of machine measurements without paying for huge storage?", "gold": ["KB13"], "type": "semantic", "keywords": ["downsampl"]},
+  {"q": "Why should we prefer storing analytics tables by column rather than by row?", "gold": ["KB06"], "type": "semantic", "keywords": ["Parquet"]},
+  {"q": "How can a cluster keep working when a whole rack of servers goes down?", "gold": ["KB01"], "type": "semantic", "keywords": ["rack"]},
+  {"q": "What is the best way to plan repairs before a motor actually breaks?", "gold": ["KB09"], "type": "semantic", "keywords": ["predictive"]},
+  {"q": "How do we measure how effectively a production line is used compared to its full potential?", "gold": ["KB12"], "type": "semantic", "keywords": ["OEE"]},
+  {"q": "Which kinds of flaws appear on hot-rolled metal sheets and how can a neural network recognise them?", "gold": ["KB10"], "type": "semantic", "keywords": ["crazing", "scratches"]},
+  {"q": "Why process vibration signals near the machine instead of sending everything to the cloud?", "gold": ["KB08"], "type": "semantic", "keywords": ["edge"]},
+  {"q": "What rights do workers have over personal data collected in the plant?", "gold": ["KB11"], "type": "semantic", "keywords": ["erasure"]},
+  {"q": "When a network split happens, must a distributed database choose between correctness and answering requests?", "gold": ["KB05"], "type": "semantic", "keywords": ["CAP"]}
+]

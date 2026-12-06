@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------- models (served by Ollama)
+llm_model: qwen2.5:3b          # supports tool calling; alternatives: llama3.2, qwen2.5:7b
+embedding_model: bge-m3        # alternative: nomic-embed-text
+temperature: 0.0
+ollama_base_url: http://localhost:11434
+
+# ---------------------------------------------------------------- knowledge base / chunking
+kb_dir: knowledge_base
+chroma_dir: chroma_db
+collection: bigdata_kb
+chunking: markdown             # "markdown" (split on headers, then size)  or  "fixed" (size only, baseline)
+chunk_size: 700
+chunk_overlap: 100
+
+# ---------------------------------------------------------------- retrieval
+top_k: 4
+retrieval_mode: hybrid         # semantic | bm25 | hybrid
+hybrid_weight_semantic: 0.5    # weight of the semantic ranking in the fusion
+hybrid_weight_bm25: 0.5
+rrf_k: 60                      # Reciprocal Rank Fusion constant
+candidates: 20                 # documents taken from each retriever before fusion
+
+# ---------------------------------------------------------------- agent
+sqlite_db: data/factory.db
+agent_max_steps: 6

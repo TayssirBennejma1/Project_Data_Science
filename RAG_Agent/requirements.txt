@@ -1,0 +1,13 @@
+# Python 3.9+ ; LLM + embeddings served locally by Ollama (https://ollama.com)
+#   ollama pull qwen2.5:3b
+#   ollama pull nomic-embed-text
+langchain>=0.3,<0.4
+langchain-core>=0.3,<0.4
+langchain-community>=0.3,<0.4
+langchain-text-splitters>=0.3,<0.4
+langchain-ollama>=0.2,<0.4
+langchain-chroma>=0.1.4,<0.3
+chromadb>=0.5,<1.1
+rank-bm25>=0.2.2
+pyyaml>=6.0
+greenlet>=3.0,<3.3   # prebuilt wheel exists for Windows/py3.9

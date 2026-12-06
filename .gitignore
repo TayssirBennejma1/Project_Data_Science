@@ -1,0 +1,27 @@
+# Deliverables kept out of the repo
+Report/
+Slides/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated data and models (rebuilt by the scripts)
+CNN/data/
+*.pt
+RAG_Agent/chroma_db/
+
+# Office / OS
+~$*
+Thumbs.db
+desktop.ini
+
+# Training outputs (recreated by train.py)
+CNN/outputs/
+CNN/outputs_kfold/
+CNN/outputs_demo/
+
+# Plant database (recreated by main.py ingest)
+RAG_Agent/data/factory.db

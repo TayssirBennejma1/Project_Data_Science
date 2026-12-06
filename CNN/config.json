@@ -1,0 +1,28 @@
+{
+  "data_dir": "data/steel_defects",
+  "output_dir": "outputs",
+  "img_size": 64,
+  "grayscale": true,
+
+  "split_mode": "holdout",
+  "train_ratio": 0.7,
+  "k_folds": 3,
+  "seed": 42,
+
+  "conv_channels": [16, 32, 64],
+  "kernel_size": 3,
+  "use_batchnorm": true,
+  "pool_size": 2,
+  "fc_units": 128,
+  "dropout": 0.3,
+  "activation": "relu",
+
+  "epochs": 15,
+  "batch_size": 32,
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "augment": true,
+  "device": "auto"
+}
